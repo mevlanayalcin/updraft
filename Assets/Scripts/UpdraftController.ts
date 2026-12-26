@@ -296,7 +296,7 @@ export class UpdraftController extends BaseScriptComponent {
     this.captionText = this.addText("Caption", "Grab the warm air.", 0, -23.0, -78, 42, C_TEXT);
 
     // Altitude readout
-    this.altText = this.addText("AltLabel", "0 m", 1.5, -22.5, Z_APP, 30, C_TEXT);
+    this.altText = this.addText("AltLabel", "0 m", 1.5, -18.0, Z_APP, 30, C_TEXT);
 
     // Wire events
     const me = this;
