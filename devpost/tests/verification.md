@@ -4,11 +4,13 @@ The Lens was verified in Lens Studio 5.26.0's **Preview 1** panel (SPECS 27 devi
 input, Evening Outdoor room) by driving the preview with real mouse clicks and reading the
 runtime log (`RunAndCollectLogsTool`) plus native panel captures (`CapturePanelScreenshotTool`).
 
-> LEAF note: the LEAF editor plugin did not report as available in this Linux/Wine Lens Studio
-> session (`leaf_status` → `pluginInstalled: false`, even after installing the Leaf 4.0.1 package
-> from the Asset Library), so the done criteria below were checked with scripted preview input
-> and panel captures instead of `run_leaf_scenario`. The same criteria map 1:1 to LEAF scenarios
-> on a native Lens Studio install (see `devpost/tests/leaf-scenarios.md`).
+> LEAF note: the Leaf 4.0.1 package and the LEAF plugin were installed and reported ready
+> (`leaf_status`: `leafPackageInstalled: true`, `pluginInstalled: true`), but `run_leaf_scenario`
+> was not exercised in this headless Wine Lens Studio session. The done criteria below were
+> checked with scripted preview mouse input and native panel captures instead. The same criteria
+> map 1:1 to LEAF scenarios on a native Lens Studio install (see `devpost/tests/leaf-scenarios.md`).
+> The official Round 3 rules do not require LEAF tests; they require planning with the skill pack,
+> building through CLAD in Lens Studio preview, a public video and a repo with devpost/.
 
 | # | Done criterion | Check | Result | Evidence |
 |---|---|---|---|---|

@@ -87,9 +87,13 @@ devpost/
 - Done criteria 1–5 verified with real mouse input in Preview 1 and native panel captures —
   see [`devpost/tests/verification.md`](devpost/tests/verification.md) and
   `devpost/screenshots/`.
-- The LEAF package (4.0.1) was installed from the Asset Library and the LEAF plugin was enabled,
-  but in this Linux/Wine build environment `run_leaf_scenario` was not exercised; the same flows
-  are written up in [`devpost/tests/leaf-scenarios.md`](devpost/tests/leaf-scenarios.md).
+- LEAF status: the Leaf 4.0.1 package and the LEAF plugin were installed from the Asset Library
+  and reported ready, but `run_leaf_scenario` was **not executed** in this headless Linux/Wine
+  Lens Studio session. The same flows were exercised with the preview mouse and panel captures
+  and are written up as scenarios in
+  [`devpost/tests/leaf-scenarios.md`](devpost/tests/leaf-scenarios.md). LEAF tests are not
+  required by the official Round 3 rules (which require planning with the skill pack, building
+  through CLAD in Lens Studio preview, a public video and a repo with `devpost/`).
 
 ## Limitations (preview-only Lens)
 
