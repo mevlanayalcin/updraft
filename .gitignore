@@ -1,0 +1,15 @@
+# Lens Studio caches and machine-local files
+Cache/
+Support/
+_packages_backup/
+.virtual-scene.json
+*.lock
+*.log
+.mcp.json
+ls-live-instance.json
+.cursor/
+.codex/
+.claude/
+.vscode/mcp.json
+*.tmp
+.DS_Store
