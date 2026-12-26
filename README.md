@@ -13,7 +13,7 @@ rain lands on the table.
   teachers and museum floors.
 - **Runs in:** Lens Studio 5.26 preview, SPECS 27 device, Interactive input (SPECS Base Template +
   InteractionKit 4.0). No SPECS glasses required.
-- **Demo video:** https://youtu.be/VIDEO_ID
+- **Demo video:** https://youtu.be/xfaVHGxfZPc
 - **Devpost:** https://devpost.com/software/updraft
 
 ## The moment
