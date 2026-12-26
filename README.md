@@ -14,7 +14,7 @@ rain lands on the table.
 - **Runs in:** Lens Studio 5.26 preview, SPECS 27 device, Interactive input (SPECS Base Template +
   InteractionKit 4.0). No SPECS glasses required.
 - **Demo video:** https://youtu.be/xfaVHGxfZPc
-- **Devpost:** https://devpost.com/software/updraft
+- **Devpost:** https://devpost.com/software/updraft-h6u12n
 
 ## The moment
 
@@ -75,8 +75,8 @@ devpost/
 2. Open `Updraft.esproj`. Keep the `Packages/InteractionKit.lspkg` package.
 3. Open **Preview** → device **SPECS 27** → input **Interactive** (Evening Outdoor room works well).
 4. In the Preview, click the amber parcel to lift it: first click takes it to the 1,000 m dew
-   point, second click to the 2,500 m summit where it rains. Click **Again** to reset. You can
-   also drag up/down while holding the mouse button to move it continuously.
+   point, second click to the 2,500 m summit where it rains. Click **Again** to reset. Dragging is
+   implemented but was not reliable in our software-rendered preview.
 
 ## Verification
 
@@ -118,24 +118,14 @@ line, cloud, rain and gauge provable with a click mattered more than adding feat
 
 - **Planning:** Devpost Learn `plan-lens` skill pack (`challengepost/learn-specs`); design brief
   in `devpost/design-brief.md`. Concept tournament in `devpost/concept-kill.md`.
-- **Build:** built in Lens Studio 5.26 through the **Lens Studio MCP server**
-  (`http://localhost:50040/mcp`, MCP client `updraft-builder v0.1`) with the **CLAD plugin**
-  (`ls-clad` from `lens-studio-devs/ls-extensions`). CLAD usage: cloned the plugin
-  (`skills/`, `agents/`, `hooks/`, `references/`), followed its `specs-*` skills
-  (`specs-project-init`, `specs-bootstrap-scene`, `specs-build-experience`,
-  `specs-preview-interaction`, `verify-preview`, …), ran its editor-api script
-  `save-project-safe.ts` via `ExecuteEditorCode`, and initialised the project with its agent
-  setup (`CLAUDE.md`, `AGENTS.md`, `Docs/`, `.clad/`, agent MCP configs). Lens Studio's CLAD
-  tool bridge recorded **188 external CLAD tool calls** in
-  `PluginsUserPreferences/CladToolUsage.data.yaml`. MCP tools used for the build: `scene-graphql`,
-  `asset-graphql`, `ExecuteEditorCode`, `RecompileTypeScriptTool`, `RunAndCollectLogsTool`,
-  `CapturePanelScreenshotTool`, `PreviewPanelTool`, `ListInstalledPackagesTool`,
-  `InstallLensStudioPackage`, `SearchLensStudioAssetLibrary`, `leaf_status`.
-  A Bedrock Opus 5.6 planning pass (`fleet-plan`) and a GPT-6.3 Astra art-direction pass
-  (`fleet-astra`) informed the layout, palette and motion.
-- **AI disclosure:** The Lens script, scene and materials were authored by an AI coding agent
-  (DeepSeek V4.1 Flash 1214 Max in the T3 Code harness) under the human entrant's direction;
-  the concept choice, rules compliance, video and submission were reviewed by the entrant.
+- **Build:** built in Lens Studio 5.26 through the **Lens Studio MCP server**, called from a small
+  Python MCP client on a Linux VPS. CLAD (`ls-clad` from `lens-studio-devs/ls-extensions`) was
+  cloned as reference material: its `specs-setup.ts` project setup and `save-project-safe.ts` save
+  scripts were run through `ExecuteEditorCode`. A Bedrock Opus 5.6 planning pass and a GPT-6.3
+  Astra art-direction pass informed the layout, palette and motion.
+- **AI disclosure:** an AI coding agent (DeepSeek V4.1 Flash 1214 Max in the T3 Code harness)
+  chose the concept, wrote the script, built the scene, recorded and edited the video, and wrote
+  this README, working from the entrant's brief.
 - **Assets:** primitive meshes and unlit materials generated inside Lens Studio; no third-party
   models, music, fonts or textures were used. The Lens itself is silent; the demo video's rain
   noise and soft pad are procedural audio generated in ffmpeg during editing (added in
