@@ -1,132 +1,122 @@
 # Updraft
 
-**Lift warm air off your table until it rains.**
+**Lift warm air off your own table until it rains.** An AR Lens for SPECS.
 
-Updraft is a SPECS Lens built for **Learn AR with SPECS — Round 3** (Devpost × Snap). It turns the
-science of why it rains into one thing you do with your hand: lift a parcel of warm air off a
-small virtual table, watch it expand and cool, and at the dew point a cloud blooms around it and
-rain lands on the table.
+![Warm air lifted off a coffee table turns into a cloud and rains into a glass](devpost/screenshots/00-lift-to-rain.gif)
 
-![Updraft — raining in Lens Studio 5.26 preview](devpost/screenshots/03-raining.png)
+Ask why it rains and you usually get a diagram: arrows up, a cloud, arrows down. The step that explains it, air
+cooling as it rises, is invisible and happens about a kilometre overhead. Updraft puts that kilometre on your coffee
+table and lets you do it by hand.
 
-- **Built for:** curious kids and the grown-ups who keep answering "why does it rain?" — plus
-  teachers and museum floors.
-- **Runs in:** Lens Studio 5.26 preview, SPECS 27 device, Interactive input (SPECS Base Template +
-  InteractionKit 4.0). No SPECS glasses required.
-- **Demo video:** https://youtu.be/xfaVHGxfZPc
-- **Devpost:** https://devpost.com/software/updraft-h6u12n
+It is for curious adults: everyone who nods along when the forecast mentions the dew point, and could not say what it is.
 
-## The moment
+[Watch the demo](https://youtu.be/TziZgKVL-2c) · [Devpost page](https://devpost.com/software/updraft-h6u12n)
 
-1. A glowing amber parcel of air floats above a glass table at **24 °C** and **0 m**.
-   Caption: "Grab the warm air."
-2. Lift the parcel. It expands (9 cm → 13 cm) and cools. The temperature gauge drops toward the
-   bright mint **dew point 14 °C** line at **1,000 m**. Caption: "Rising air expands and cools."
-3. At **1,000 m** the dew point is crossed: white cloud puffs start to form around the parcel.
-   Caption: "Dew point. Cloud begins."
-4. At **2,500 m** (**7 °C**) the cloud is full and rain falls onto the table, filling the clear
-   rain gauge. Caption: "It's raining."
-5. Press **Again** on the front edge of the table to reset and run it again.
+## What you do
 
-In Lens Studio's Interactive Preview the parcel lifts on a click/drag (the preview mouse stands in
-for a pinch); on SPECS, pinch-and-lift is handled by InteractionKit (`Interactable` +
-`InteractableManipulation`) and the **Again** button is an `Interactable` too.
+1. **Set the table.** Look at your table and a ring of light lies down on it. Pinch to keep it there. The Lens draws no table of its own.
+2. **Lift.** Pinch the pocket of warm air and raise it. It swells, and its temperature drops from 24 °C.
+3. **Cross the green ring.** Here the air has cooled to its dew point. Its water starts to condense, and the first wisp appears.
+4. **Keep going.** The cloud grows with your hand. At the top it rains on the table and into a glass. You can walk around the cloud while it falls.
+5. **Change one thing.** Press *Again*. Your full glass moves aside and an empty one takes its place. Slide the drop along the table ring to make the air damper or drier, and watch the green ring move away from the dashed one, which marks where the cloud started last time. Guess what will happen, then lift again. The glasses stand side by side, so you can see who was right.
+
+![Three glasses on the coffee table: dry air with little water, the first try, damp air almost full](devpost/screenshots/04-three-glasses.png)
+
+*Dry air, first try, damp air. The drop above each glass shows how damp its air was.*
+
+There is one gesture, pinch and drag, and never more than three things to read. While it rains there is nothing to read.
 
 ## Why glasses
 
-A laptop can play a rain animation. Glasses can put a weather system at table scale in your room,
-let you grab the air itself, and let you walk around the cloud while rain lands where you can
-reach it. It draws in the world, shares your view, and leaves your body free.
+You use your hand to lift the air, at a real place on a real table, and you can lean in or walk around what you made.
+On a phone one hand holds the phone, and the cloud lives behind a screen.
 
-## The science (simplified atmospheric model)
+## Open it
 
-- 0 m: 24 °C, dry air. Dry air cools **10 °C per 1,000 m** as it rises → **14 °C at 1,000 m**.
-- 14 °C is the parcel's dew point: condensation begins and the **cloud base is at 1,000 m**.
-- Above cloud base, condensation releases heat, so the parcel cools more slowly, about
-  **4.7 °C per 1,000 m** → **7 °C at 2,500 m**, where the cloud is full and rain starts.
-- The parcel visibly expands as it rises because expansion is what cools it (exaggerated from
-  9 cm to 13 cm for legibility).
+You need Lens Studio 5.26 (Windows 11 or macOS). No glasses needed.
 
-## Repository layout
+1. Clone this repository and open `Updraft.esproj`.
+2. In the Preview panel choose **SPECS** as the device and an **Interactive** room such as *Evening Room*.
+3. Click the ring, then press on the warm air and drag it up. That works right where you start, in mid-air.
+4. To use the coffee table, walk up to it first (WASD, Q and E for height, right-drag to look) and look down at it. The ring finds the tabletop. Click, and lift.
 
-```
-Updraft.esproj                 Lens Studio 5.26 project (SPECS Base Template)
-Assets/
-  Scene.scene                  scene with Camera (World tracking), Lighting, InteractionKit, UpdraftRoot
-  Scripts/UpdraftController.ts the single controller script that builds and drives Updraft
-  Meshes/                      Sphere, Box, Cylinder (primitive meshes)
-  Materials/                   12 unlit materials (warm, hot core, cloud, rain, dew line, …)
-  Render/                      Base Template render assets
-Packages/InteractionKit.lspkg  InteractionKit 4.0 (Installed via Base Template)
-devpost/
-  design-brief.md              plan-lens design brief (approved)
-  concept-kill.md              30 one-sentence ideas → blind pairwise → top 3 → Updraft
-  plan.md                      Bedrock Opus 5.6 build plan (fleet-plan)
-  astra-direction.md           GPT-6.3 Astra visual/audio direction (fleet-astra)
-  tests/verification.md        done-criteria checks with preview captures and runtime logs
-  tests/leaf-scenarios.md      LEAF scenario outline for a native Lens Studio install
-  screenshots/                 native preview-panel captures (ready, dew point, raining, reset)
-```
+To run the tests, open the LEAF panel and start any scenario from the list below. The first time, wait until Lens Studio has finished
+compressing the textures: LEAF cancels a run if Preview is slow to restart.
 
-## How to open and try it
+## The model
 
-1. Install Lens Studio 5.25 or later (tested with **5.26.0** on Windows; also ran under Wine 12 on
-   Linux for this build).
-2. Open `Updraft.esproj`. Keep the `Packages/InteractionKit.lspkg` package.
-3. Open **Preview** → device **SPECS 27** → input **Interactive** (Evening Outdoor room works well).
-4. In the Preview, click the amber parcel to lift it: first click takes it to the 1,000 m dew
-   point, second click to the 2,500 m summit where it rains. Click **Again** to reset. Dragging is
-   implemented but was not reliable in our software-rendered preview.
+| | Cloud starts | Temperature there | Temperature at 2,500 m | Glass fills to |
+|---|---:|---:|---:|---:|
+| Damp air (drop to the right) | 500 m | 19 °C | 10 °C | 5.6 cm |
+| Start setting | 1,000 m | 14 °C | 7 °C | 4.3 cm |
+| Dry air (drop to the left) | 1,800 m | 6 °C | 3 °C | 2.2 cm |
 
-## Verification
+Rising air cools about 10 °C per kilometre until its water condenses, then about 4.7 °C per kilometre, because
+condensing releases heat. That is why damp air ends up warmer at the top. Both are typical real values, though the second one
+varies with temperature, and damp air really does make a lower cloud. The rain amounts are an illustration, not a calculation. All of it is in
+[`WeatherModel.ts`](Assets/Scripts/WeatherModel.ts).
 
-- TypeScript compile: `RecompileTypeScriptTool` → **succeeded**.
-- Preview runtime: `RunAndCollectLogsTool` refresh → **success**, no runtime errors; the script
-  logs `Updraft: onAwake`, `parcel interactable enabled=true colliders=1 targeting=3`,
-  `again interactable enabled=true colliders=1`, `Updraft: events wired`, `Updraft: onStart`.
-- Done criteria 1–5 verified with real mouse input in Preview 1 and native panel captures —
-  see [`devpost/tests/verification.md`](devpost/tests/verification.md) and
-  `devpost/screenshots/`.
-- LEAF status: the Leaf 4.0.1 package and the LEAF plugin were installed from the Asset Library
-  and reported ready, but `run_leaf_scenario` was **not executed** in this headless Linux/Wine
-  Lens Studio session. The same flows were exercised with the preview mouse and panel captures
-  and are written up as scenarios in
-  [`devpost/tests/leaf-scenarios.md`](devpost/tests/leaf-scenarios.md). LEAF tests are not
-  required by the official Round 3 rules (which require planning with the skill pack, building
-  through CLAD in Lens Studio preview, a public video and a repo with `devpost/`).
+## Tests
 
-## Limitations (preview-only Lens)
+Seven LEAF scenarios cover the done criteria in the design brief. They play the Lens through InteractionKit with LEAF's
+simulated hand, and all seven pass in Preview. Results, and what they caught: [`devpost/tests/leaf-results.md`](devpost/tests/leaf-results.md).
 
-- Simplified physics model (constant lapse rates, fixed dew point, exaggerated expansion).
-- No real weather data, no real-world recognition, no wind/snow/hail, no saved progress between
-  sessions, no sound.
-- Rain latches at the summit until **Again**; lowering the parcel before rain reverses the cloud.
-- Comfort over long use, real hand tracking, and recognition are **feel unproven** — only the
-  logic and layout were verified in Lens Studio preview.
-- Does not record, identify, or follow people.
+| Scenario | What it proves |
+|---|---|
+| `1_place_on_table` | The ring lies on the tabletop World Query found, and stays exactly there |
+| `2_lift_cools_the_air` | Temperature follows 10 °C per km, the air swells, and it stays where you let go |
+| `3_cloud_starts_at_the_ring` | The first wisp appears at the ring, and fades if you lower the air again |
+| `4_rain_fills_the_glass` | 297 drops reach the table and 27 the glass, and there is no text while it rains |
+| `5_again_keeps_the_glass` | The full glass moves aside with its water, and the next one is empty |
+| `6_damp_versus_dry` | The drop moves the green ring to 500 m and 1,800 m, and a dashed ring stays where the cloud started last time. Damp air rains more than the first run and dry air less. Never more than three things to read |
+| `7_within_reach` | A modelled body plays a whole round from where it stands: it places the ring, lifts the air to the top, presses *Again* and slides the drop |
 
-## What I learned
+## Inside
 
-I started with 30 one-sentence ideas, ran a blind pairwise tournament, and picked Updraft because
-it is one gesture and one "aha" — lift air, make rain. The physics check changed the design: dry
-air cools about 10 °C per kilometre, so 24 °C air reaches its 14 °C dew point at 1,000 m (not
-500 m), and above cloud base condensation releases heat so it cools ~4.7 °C per km to 7 °C at
-2,500 m. I also learned that the preview interaction is the product: making the parcel, dew-point
-line, cloud, rain and gauge provable with a click mattered more than adding features.
+| File | Role |
+|---|---|
+| `Assets/Scripts/Updraft.ts` | The experience: stages, words, and what each pinch means |
+| `Assets/Scripts/Cloud.ts` | The cloud: 16 growth steps, then 16 viewing directions, each pushed into relief |
+| `Assets/Scripts/Rain.ts`, `Glass.ts`, `WarmAir.ts` | What you see fall, fill and rise |
+| `Assets/Scripts/Slider.ts`, `Drop.ts` | The drop that sets how damp the air is |
+| `Assets/Scripts/Grip.ts` | One small wrapper around InteractionKit for everything you can pinch |
+| `Assets/Scripts/Surface.ts` | Finds the real tabletop with World Query |
+| `Assets/Tests/` | LEAF scenarios, and `FilmTake.ts`, the scripted take behind the video |
+| `tools/art/` | The programs that made every texture and sound |
+| `tools/film/` | The programs that turned the take into the video |
 
-## Credits and AI disclosure
+The cloud is not a photo or a downloaded asset. `tools/art/cloud.py` fills a volume with fractal noise, lights it from
+one sun with self-shadowing, darkens the base as the cloud gets thick, and renders it from 16 directions. It also writes down how far each puff stands out, so the
+Lens can give the pictures real depth and neighbouring views line up as you walk around. The specks in the warm air are its
+water: more of them when the air is damp. The sounds are synthesised in `tools/art/sounds.py`.
 
-- **Planning:** Devpost Learn `plan-lens` skill pack (`challengepost/learn-specs`); design brief
-  in `devpost/design-brief.md`. Concept tournament in `devpost/concept-kill.md`.
-- **Build:** built in Lens Studio 5.26 through the **Lens Studio MCP server**, called from a small
-  Python MCP client on a Linux VPS. CLAD (`ls-clad` from `lens-studio-devs/ls-extensions`) was
-  cloned as reference material: its `specs-setup.ts` project setup and `save-project-safe.ts` save
-  scripts were run through `ExecuteEditorCode`. A Bedrock Opus 5.6 planning pass and a GPT-6.3
-  Astra art-direction pass informed the layout, palette and motion.
-- **AI disclosure:** an AI coding agent (DeepSeek V4.1 Flash 1214 Max in the T3 Code harness)
-  chose the concept, wrote the script, built the scene, recorded and edited the video, and wrote
-  this README, working from the entrant's brief.
-- **Assets:** primitive meshes and unlit materials generated inside Lens Studio; no third-party
-  models, music, fonts or textures were used. The Lens itself is silent; the demo video's rain
-  noise and soft pad are procedural audio generated in ffmpeg during editing (added in
-  post-production, not part of the Lens).
+## How it was made
+
+- **Built by an AI coding agent.** The agent chose the concept, wrote the code, textures, sounds, tests and this README, and
+  recorded and edited the video, from the entrant's instructions. A second AI model gave art direction and judged early cuts
+  of the video.
+- **Planning:** the Devpost `plan-lens` template and rules, in [`devpost/design-brief.md`](devpost/design-brief.md). The agent filled it in; it is not a transcript of an interview.
+- **CLAD:** this version was built by following CLAD's skill documents (`specs-interaction-recipes`, `materials`,
+  `specs-audio`, `specs-world-query`, `specs-leaf-write-scenarios`, `specs-leaf-run-in-preview`, `preview-inspection`) and its
+  save script, through the Lens Studio MCP server.
+- **How the video was filmed:** Lens Studio ran under Wine on a server without a graphics card, at one to two seconds per
+  frame. So the take is scripted: every rendered frame moves the Lens on by 1/30 s, and the frames are played back at 30 per
+  second. The hand is LEAF's simulated hand pinching through InteractionKit, given a skin tone for the video, and the camera move is scripted too. The sound is the Lens's own audio files, laid
+  back in at the moments the Lens logged. The side-by-side part shows three lifts from the same take, in step, at 1.3 times speed, and putting the ring down runs at 1.2 times speed. A few single frames the recorder missed are
+  filled in from their neighbours (`tools/film/fill.py`). The room is Lens Studio's *Evening Room* without its image-marker card. Preview's *maximize
+  viewport* is on and its lens tint is off, so you see more of the room than through the glasses. The Lens itself is still drawn only inside the
+  glasses' real 32 by 37 degree view, which is why the hand is sometimes cut off at an edge.
+
+## Limits
+
+- Tested in Lens Studio Preview only, with LEAF and with a mouse. It has never run on SPECS hardware, so comfort, hand-tracking and speed on the glasses are unproven.
+- Built and tested with the Windows version of Lens Studio running under Wine on Linux. It has not been opened on a Windows or macOS computer yet.
+- World Query finds the coffee table in Preview's *Evening Room*. Other rooms, a real table and real glasses are untested. Without a surface, the ring floats and you place it by hand.
+- The cloud is 16 baked views in relief, not a live volume. From the side and a little above it looks solid; straight from above it would not.
+- No saved progress and no live weather data.
+
+## Credits
+
+Lens Studio's SPECS Base Template and unlit material, InteractionKit, LEAF and Bitmoji 3D (Snap). Andika by SIL International, under the
+[SIL Open Font License](Assets/Fonts/OFL.txt). Everything else in `Assets` was made for this project. The code written for it is under the [MIT licence](LICENSE); Snap's packages keep
+their own terms.

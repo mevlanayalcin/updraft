@@ -1,6 +1,9 @@
 # Concept Kill — Learn AR with SPECS (Round 3), 2026-12-26
 
-Method (PLAYBOOK_SUBJECTIVE.md): 30 one-sentence ideas, no architecture words → blind pairwise
+> Changed on 27 December: this page still talks about kids and teachers. The Lens is now for adults, because Snap's developer policy for SPECS
+> asks not to target people under 18. The rest is as it was written on the first day.
+
+Method: 30 one-sentence ideas, no architecture words → blind pairwise
 tournament against the bar set by past winners (Round 1: Footlight, SkyHangar, AcousticMirror;
 Round 2: Word by word, Closer, Cat Girl's DJ Academy) → shortlist of 3 → pick the winner on taste.
 
@@ -94,7 +97,7 @@ Why it wins on taste:
 - **One breath to pitch, one gesture to play.** "Lift air, make rain." The whole product is visible in the first five seconds: a warm amber parcel, a dew-point gauge, white cloud puffs blooming as it rises, then rain streaking down onto the table.
 - **Only glasses can do it.** It draws a weather system at table scale, in your room, and keeps your hands free to grab and lift the air itself. A phone shows an animation; glasses let you hold the sky.
 - **A real "aha" with a specific audience.** Curious kids and the grown-ups who keep answering "why does it rain?" — plus teachers and museum floors. It teaches adiabatic cooling and the dew point by making you do it, not by showing a label.
-- **Not in the gallery.** No cloud/weather Lenses among Round 1/2 winners; nothing like it among the 495 current participants' visible themes. Not a timer, not a translator, not a memory palace.
+- **Not in the gallery.** No cloud/weather Lenses among Round 1/2 winners; none among the other Round 1 and 2 entries on the first gallery pages either. Not a timer, not a translator, not a memory palace.
 - **Preview-honest.** No real recognition needed: a virtual table, a grab-and-lift parcel (SIK), particles and primitives, a gauge beside the parcel. Every done criterion can be checked with the mouse and WASD.
 - **A name with a spine.** Updraft is the physical thing that makes the cloud; the visual identity can be warm amber → cool teal → rain, not the default cream/serif AI palette.
 

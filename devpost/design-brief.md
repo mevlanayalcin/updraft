@@ -1,96 +1,77 @@
 ---
-status: approved
+status: built
 ---
 
 # Design brief: Updraft
 
-<!-- Planned with the Learn AR with SPECS plan-lens skill (challengepost/learn-specs) and checked
-against references/ar-design-rules.md and references/preview-limits.md. The learner is Mevlana
-Yalcin, building solo for Learn AR with SPECS Round 3. -->
+<!-- Follows the template and rules of the Learn AR with SPECS plan-lens skill (challengepost/learn-specs).
+An AI agent filled it in from the entrant's instructions. It is not a transcript of an interview.
+Version 2: the first build drew its own table, showed eight labels at once, and its rain never reached the table.
+This version uses the table that is really in the room.
+Changed after a test audience of one (an AI art director judging the video cold): you used to drag the cloud-start ring itself, so the
+answer was also the question. Now you change the air and the ring answers. And last time's result used to be a thin line on the glass.
+Now the glass itself stays.
+Who it is for: curious adults, who nod along when the forecast mentions the dew point. The first version said "for curious kids". That was wrong for
+this platform: SPECS accounts are for people of 18 and over, and Snap's developer policy asks not to target minors. -->
 
 ## The one spatial moment
-Standing at a small virtual table in your room, you pinch a warm parcel of air, lift it, and watch
-it expand and cool: the cloud blooms around it at the dew point (1,000 m) and rain falls onto the
-table at 2,500 m.
+At your own coffee table, you pinch a pocket of warm air and lift it. It swells and cools, turns into a cloud at a
+ring of green light, and rains onto the real wood and into a glass.
 
 ## Why it belongs on glasses
-- Uses: draws in the world, leaves your body free, shares your view
-- Why it's better than the phone or laptop version: a phone can play a rain animation, but it can't
-  put a weather system at table scale in your room, let you grab the air itself, and let you walk
-  around the cloud while rain lands where you can reach it. The sky becomes something you hold.
+- Uses: draws in the world, leaves your body free
+- Why it's better than the phone or laptop version: you lift the air with your own hand, at a real place on a real
+  table, and you can walk around the cloud you made while it rains. On a phone one hand holds the phone.
 
 ## Product or overlay
 - Type: product (the virtual thing is the experience)
-- What the real version would sense: nothing; it is a teaching model, not a recognition app
-- Stand-in for the preview: none needed
+- What it senses: the tabletop, with World Query, so the ring lies down on the real table by itself
+- Stand-in for the preview: none. World Query finds the coffee table in Preview's Evening Room too. Where there is no surface the ring floats and you place it by hand
 
 ## Where things live
-- Where the user is looking during the main task: down at the table (about 0.8 m away, a little
-  below eye level), then up the lift column to about 1.2-1.4 m high, all in front of the user.
-- Virtual table: 70 cm x 50 cm, centered 0.8 m in front of the user, top at 0.75 m height (default).
-- Air parcel: 9 cm glowing amber orb, starting 25 cm above the table center (about 1.0 m high). It
-  visibly expands to 13 cm as it rises, because expansion is what cools it (exaggerated for clarity).
-- Lift column: a faint light altitude ruler 62.5 cm tall above the table, marked 0 m, 1,000 m and
-  2,500 m in model meters (1 cm on the ruler = 40 model meters).
-- Temperature gauge: a 12 cm tall vertical bar floating 10 cm to the right of the parcel, reading
-  24 C at the table, 14 C at 1,000 m and 7 C at 2,500 m, with a bright "dew point 14 C" line at the
-  1,000 m mark.
-- Cloud: soft white puffs that appear around the parcel from 1,000 m (14 C) and grow into a ~35 cm
-  cloud by 2,500 m (7 C).
-- Rain: short light streaks falling from the cloud to the table, starting at 2,500 m.
-- Rain gauge: a clear 6 cm tall, 4 cm wide cylinder on the table under the cloud; it fills over
-  about 3 seconds while it rains.
-- Caption card: one short light line at the top of the column, <= 6 words, changing by state:
-  "Grab the warm air." -> "Rising air expands and cools." -> "Dew point. Cloud begins." ->
-  "It's raining."
-- Physics note: simplified atmospheric model. Dry air cools ~10 C per km below cloud base
-  (24 C at 0 m -> 14 C at 1,000 m); above cloud base it cools ~4.7 C per km as condensation
-  releases heat (14 C at 1,000 m -> 7 C at 2,500 m).
+- The table is the real one in the room. The Lens draws no table.
+- Ring of light: 29 cm across, flat on the table, about 1 m away and below eye level.
+- Warm air: 6 cm across, floating 4 cm above the table, swelling to 9 cm as it rises.
+- Lift: 32 cm for 2,500 m of sky (1 cm is about 80 m).
+- Green ring: where cloud starts. 17 cm up for the starting air. It sinks to 11 cm for damp air and rises to 27 cm for dry air. A dashed ring stays where the cloud started last time.
+- Damp-air control: a drop, 4 cm tall, that slides along the near edge of the table ring. It fills up towards the damp end.
+- Cloud: flat, frayed base at the green ring, up to 42 cm above the table and 25 cm wide.
+- Glass: an ordinary tumbler, 6.7 cm tall, standing in the rain. Full ones move to the right of the ring and stay there: the last two, each with a small drop that shows how damp its air was.
+- Temperature: one number that rides beside the air.
 
 ## Hands and input
-- Grab and lift the parcel: pinch on the orb, hold, and move up; the parcel follows the lift
-  column between 0 m and 2,500 m model meters (clamped and smoothed so it cannot drift off the
-  ruler).
-- Release: open the pinch; the parcel stays where you left it so you can look around the cloud.
-- Reset: one big "Again" button (14 cm wide, 6 cm tall) on the front edge of the table returns the
-  parcel to 0 m, clears the cloud and rain, and empties the rain gauge.
-- Targets are big and highlight when aimed at.
-- Voice (if any) and the button that does the same job: none.
+- Pinch and drag, for everything: put the ring down, lift the air, slide the drop.
+- One button, "Again", 10 cm wide on the near edge of the ring. It appears only after the rain.
+- Let go at any height and the air waits there.
+- Voice: none.
 
 ## When things show
-- On start: the parcel is at 0 m, amber, with the gauge at 24 C, the dew-point line at 1,000 m
-  marked, and the caption "Grab the warm air." visible.
-- From 1,000 m (14 C): cloud puffs begin to form, the dew-point line glows, and the caption reads
-  "Dew point. Cloud begins."
-- From 2,500 m (7 C): the cloud is full and rain falls into the rain gauge; the caption changes to
-  "It's raining." Rain latches until "Again".
-- Below 1,000 m again before rain: the cloud fades out and the caption returns to
-  "Rising air expands and cools."; the gauge keeps its water until "Again".
-- If something needs attention out of view: none; everything stays in front of the user.
+- On start: the ring follows your gaze and lies on whatever table you look at. "Pinch to put it on your table."
+- After placing: the glass, the green ring and the warm air grow out of the table ring. "Pinch and lift the warm air." 24 °C.
+- While lifting: the temperature, and "Cloud starts here" beside the green ring.
+- Crossing the ring: the first wisp, and "Tiny drops make a cloud" for two seconds.
+- While it rains: no words at all.
+- After the rain: one line about the result, and "Again".
+- After "Again": the full glass moves aside, an empty one takes its place, the drop appears, and one hint: "Slide the drop for damper air."
+- While sliding: more specks of water in the air, and "Cloud starts lower" beside the green ring as it sinks.
+- Never more than three things to read at once.
 
 ## Done criteria
-Each one can be checked in Lens Studio's preview.
-1. On launch, a glowing amber air parcel floats above a virtual table with a temperature gauge
-   reading 24 C and an altitude of 0 m, and the caption says "Grab the warm air."
-2. Pinching the parcel and dragging up raises the altitude reading, lowers the temperature, and
-   grows the parcel from 9 cm to 13 cm; the dew point line (14 C) is crossed at 1,000 m and white
-   cloud puffs begin to form around the parcel.
-3. Lifting to 2,500 m (7 C) produces a full white cloud and rain falling onto the table; the rain
-   gauge visibly fills; the caption reads "It's raining."
-4. Lowering the parcel below 1,000 m before rain clears the cloud, or pinching "Again" clears the
-   cloud and rain and returns the parcel to 24 C at 0 m.
-5. All labels are readable from the standing position, and the parcel and "Again" button are both
-   within arm's reach in front of the user.
+Each one can be checked in Lens Studio's preview, and each has a LEAF scenario.
+1. Looking at the table lays the ring on it. A pinch keeps it exactly there.
+2. Lifting the air lowers the temperature by 10 °C per 1,000 m and makes the air swell. Let go and it stays.
+3. The first wisp appears when the air reaches the green ring, at 14 °C for the starting air. Lower it and the wisp fades.
+4. At the top it rains: every drop lands on the table or in the glass, and the glass fills. No words while it rains.
+5. "Again" moves the full glass aside with its water and puts an empty one in the rain.
+6. With damper air the cloud starts lower and the glass fills higher than last time. With drier air, the opposite.
 
 ## Out of scope
-- Real weather data, real-world recognition, wind, snow, hail, and saved progress between sessions.
-- No sound is required; a soft rain loop is optional if simple.
+- Real weather data, wind, snow, saved progress, a quiz, a score, other people's glasses.
 
 ## Risks and open questions
-- The display is additive, so the cloud, parcel, gauge and text must stay light and bright; dark
-  panels would disappear. The cloud's softness with primitives and particles is the main look risk.
-- Comfort over long use and real hand tracking are feel unproven; the preview only proves the logic
-  and layout.
+- The display adds light, so white cloud over a bright window will look thin.
+- Whether a pinch on real hardware feels as steady as in the preview: feel unproven.
+- World Query has only been tried on Preview's furniture, not on a real table: feel unproven.
 
 ## Build notes for CLAD
 - Build for SPECS so it runs and can be demonstrated in Lens Studio's preview. No SPECS device is available.
