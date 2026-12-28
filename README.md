@@ -10,7 +10,7 @@ table and lets you do it by hand.
 
 It is for curious adults: everyone who nods along when the forecast mentions the dew point, and could not say what it is.
 
-[Watch the demo](https://youtu.be/TziZgKVL-2c) · [Devpost page](https://devpost.com/software/updraft-h6u12n)
+[Watch the demo](https://youtu.be/cGQwa3pM7WI) · [Devpost page](https://devpost.com/software/updraft-h6u12n)
 
 ## What you do
 
