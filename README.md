@@ -33,7 +33,7 @@ On a phone one hand holds the phone, and the cloud lives behind a screen.
 
 ## Open it
 
-You need Lens Studio 5.26 (Windows 11 or macOS). No glasses needed.
+You need Lens Studio 5.26 (Windows 11, or a Mac with Apple silicon). No glasses needed.
 
 1. Clone this repository and open `Updraft.esproj`.
 2. In the Preview panel choose **SPECS** as the device and an **Interactive** room such as *Evening Room*.
@@ -102,10 +102,10 @@ water: more of them when the air is damp. The sounds are synthesised in `tools/a
 - **How the video was filmed:** Lens Studio ran under Wine on a server without a graphics card, at one to two seconds per
   frame. So the take is scripted: every rendered frame moves the Lens on by 1/30 s, and the frames are played back at 30 per
   second. The hand is LEAF's simulated hand pinching through InteractionKit, given a skin tone for the video, and the camera move is scripted too. The sound is the Lens's own audio files, laid
-  back in at the moments the Lens logged. The side-by-side part shows three lifts from the same take, in step, at 1.3 times speed, and putting the ring down runs at 1.2 times speed. A few single frames the recorder missed are
+  back in at the moments the Lens logged. The side-by-side part shows three lifts from the same take, in step, at 1.3 times speed, and putting the ring down runs at 1.2 times speed. The recorder missed 36 of 2,829 frames, which are
   filled in from their neighbours (`tools/film/fill.py`). The room is Lens Studio's *Evening Room* without its image-marker card. Preview's *maximize
   viewport* is on and its lens tint is off, so you see more of the room than through the glasses. The Lens itself is still drawn only inside the
-  glasses' real 32 by 37 degree view, which is why the hand is sometimes cut off at an edge.
+  field of view Preview gives the glasses, which is why the hand is sometimes cut off at an edge.
 
 ## Limits
 
